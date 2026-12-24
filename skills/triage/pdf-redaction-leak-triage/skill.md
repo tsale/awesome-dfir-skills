@@ -50,7 +50,7 @@ description: "Verify offline whether redacted DFIR reports, IOC packages, or leg
 - Step 1: Collect read-only local artifacts without uploading the PDF:
   - Text layer: `pdftotext -layout <file.pdf> -`
   - Metadata & annotations: `pdfinfo <file.pdf>` and `exiftool -a -u -g1 <file.pdf>`
-  - Optional deterministic benchmark/MCP check: run [office-pdf-local-fidelity-benchmark](https://github.com/Sophon-LLC/office-pdf-local-fidelity-benchmark) fixtures or read-only [sophon-mcp](https://github.com/Sophon-LLC/sophon-mcp) `audit_pdf_redaction_leaks` offline.
+  - Optional deterministic benchmark/MCP check: run [office-pdf-local-fidelity-benchmark](https://github.com/Sophon-LLC/office-pdf-local-fidelity-benchmark) fixtures or read-only [sophon-mcp](https://github.com/Sophon-LLC/sophon-mcp) `audit_pdf_bytes_locally` offline.
 - Step 2: Feed only sanitized/masked triage outputs into this skill to classify leaks, flag uninspected streams (multi-filter/encrypted/scanned), and generate a pre-disclosure sign-off checklist.
 - Step 3: After remediation (true redaction + metadata scrub), re-run Step 1 to verify zero residual leaks.
 
